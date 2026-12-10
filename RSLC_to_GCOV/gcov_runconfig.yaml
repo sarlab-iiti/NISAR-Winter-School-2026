@@ -1,0 +1,79 @@
+runconfig:
+    name: NISAR_GCOV_RUNCONFIG
+    groups:
+        pge_name_group:
+            pge_name: GCOV_L_PGE
+        input_file_group:
+            input_file_path: /home/arpan/Data/subset_V2.h5
+            qa_input_file: /home/arpan/Data/output/subsetted_gcov.h5
+        dynamic_ancillary_file_group:
+            dem_file: /home/arpan/Data/output_hh.tif
+            dem_file_description: DEM, WGS84 ellipsoidal heights
+            orbit_file:
+            tec_file:
+        primary_executable:
+            product_type: GCOV
+        product_path_group:
+            product_path: /home/arpan/Data/output
+            scratch_path: /home/arpan/Data/scratch
+            sas_output_file: /home/arpan/Data/output/gcov.h5
+            product_counter: 1
+        debug_level_group:
+            debug_switch: false
+        processing:
+            input_subset:
+                list_of_frequencies:
+                symmetrize_cross_pol_channels: false
+            dem_download:
+                source:
+                top_left:
+                    x:
+                    y:
+                bottom_right:
+                    x:
+                    y:
+            geocode:
+                output_posting:
+                    A:
+                        x_posting: 10
+                        y_posting: 10
+                    B:
+                        x_posting: 80
+                        y_posting: 80
+                output_epsg: 32643
+                top_left:
+                    y_abs: 2688480.0
+                    x_abs: 465840.0
+                bottom_right:
+                    y_abs: 2349360.0
+                    x_abs: 811440.0
+            radar_grid_cubes:
+                output_epsg: 32643
+                output_posting:
+                    x_posting:
+                    y_posting:
+                top_left:
+                    y_abs:
+                    x_abs:
+                bottom_right:
+                    y_abs:
+                    x_abs:
+            rtc:
+                rtc_min_value_db: -30
+                dem_upsampling: 1
+            tec_correction:
+                ignore_invalid_topside_tec: true
+                polyfit_tec_profile: true
+                num_sigma: 1.5
+        worker:
+            internet_access: false
+            gpu_enabled: false
+        logging:
+            path: /home/arpan/Data/scratch/gcov.log
+            write_mode: w
+        output:
+            output_gcov_terms:
+                mantissa_nbits: 16
+                compression_level: 1
+            output_secondary_layers:
+                compression_level: 1
