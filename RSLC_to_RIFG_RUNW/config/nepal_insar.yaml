@@ -1,0 +1,763 @@
+runconfig:
+  name: langtang_subset_insar_workflow
+  groups:
+    pge_name_group:
+      pge_name: INSAR_L_PGE
+    input_file_group:
+      reference_rslc_file: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/data/reference/NISAR_L1_PR_RSLC_028_098_A_016_4005_DHDH_A_20260819T233918_20260819T233953_P05023_N_F_J_001_subset_az11145-15764_rg16047-21503.h5
+      secondary_rslc_file: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/data/secondary/NISAR_L1_PR_RSLC_029_098_A_016_4005_DHDH_A_20260831T233918_20260831T233952_P05023_N_F_J_001_subset_az10862-15387_rg16047-21503.h5
+      qa_rifg_input_file: RIFG__product.h5
+      qa_runw_input_file: RUNW__product.h5
+      qa_gunw_input_file: GUNW__product.h5
+      qa_roff_input_file: ROFF_product.h5
+      qa_goff_input_file: GOFF_product.h5
+    dynamic_ancillary_file_group:
+      dem_file: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/dem/langtang_dem_ellipsoid.tif
+      dem_file_description: null
+      water_mask_file: null
+      water_mask_file_description: null
+      orbit_files:
+        reference_orbit_file: null
+        secondary_orbit_file: null
+      tec_file: null
+      troposphere_weather_model_files:
+        reference_troposphere_file: null
+        secondary_troposphere_file: null
+    product_path_group:
+      product_path: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/output/full_processing
+      scratch_path: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/processing/full_processing
+      sas_output_file: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/output/full_processing/_product.h5
+      qa_output_dir: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/logs/full_processing/qa
+    primary_executable:
+      product_type: RIFG_RUNW_GUNW
+      product_version:
+        rifg_version: null
+        roff_version: null
+        runw_version: null
+        goff_version: null
+        gunw_version: null
+      product_doi:
+        rifg_doi: null
+        roff_doi: null
+        runw_doi: null
+        goff_doi: null
+        gunw_doi: null
+      static_layers_data_access: null
+    debug_level_group:
+      debug_switch: false
+    worker:
+      intermediate_files_removal_enabled: false
+      internet_access: false
+      gpu_enabled: false
+      gpu_id: 0
+    processing:
+      process_single_co_pol_offset: true
+      input_subset:
+        list_of_frequencies:
+          A:
+          - HH
+      dem_download:
+        source: null
+        top_left:
+          x: null
+          y: null
+        bottom_right:
+          x: null
+          y: null
+      geocode:
+        runw_path: null
+        roff_path: null
+        rifg_path: null
+        x_snap: null
+        y_snap: null
+        output_epsg: 32645
+        output_posting:
+          A:
+            x_posting: 20
+            y_posting: 20
+          B:
+            x_posting: 20
+            y_posting: 20
+        wrapped_interferogram:
+          interp_method: SINC
+          x_snap: null
+          y_snap: null
+          output_posting:
+            A:
+              x_posting: 20
+              y_posting: 20
+            B:
+              x_posting: 20
+              y_posting: 20
+        top_left:
+          y_abs: 3134772.637
+          x_abs: 344956.122
+        bottom_right:
+          y_abs: 3122367.034
+          x_abs: 362762.531
+        lines_per_block: 1000
+        interp_method: BILINEAR
+      radar_grid_cubes:
+        heights:
+        - -500
+        - 0
+        - 500
+        - 1000
+        - 1500
+        - 2000
+        - 2500
+        - 3000
+        - 3500
+        - 4000
+        - 4500
+        - 5000
+        - 5500
+        - 6000
+        - 6500
+        - 7000
+        - 7500
+        - 8000
+        - 8500
+        - 9000
+        output_epsg: null
+        output_posting:
+          x_posting: null
+          y_posting: null
+        y_snap: null
+        x_snap: null
+        top_left:
+          y_abs: null
+          x_abs: null
+        bottom_right:
+          y_abs: null
+          x_abs: null
+      bandpass:
+        lines_per_block: 1000
+        window_function: tukey
+        window_shape: 0.25
+        range_fft_size: null
+      ionosphere_phase_correction:
+        enabled: false
+        lines_per_block: 1000
+        spectral_diversity: main_diff_low_high_subband
+        list_of_frequencies:
+          A: null
+          B: null
+        split_range_spectrum:
+          lines_per_block: 2048
+          low_band_bandwidth: null
+          high_band_bandwidth: null
+          window_function: tukey
+          window_shape: 0.25
+        dispersive_filter:
+          enabled: true
+          filter_mask_type:
+          - coherence
+          median_filter_size: 15
+          median_filter_threshold: 0.6
+          filter_coherence_threshold: 0.5
+          filling_method: nearest
+          filling_guide_filter_method: median_gaussian
+          filling_guide_median_size: 3
+          filling_outlier_threshold: 3.5
+          filling_outlier_min_scale: 0.0
+          filling_outlier_mad_scale_factor: 1.4826
+          kernel_range: 100
+          kernel_azimuth: 100
+          sigma_range: 33
+          sigma_azimuth: 33
+          filter_iterations: 1
+          unwrap_correction: true
+          min_cluster_pixels: 2
+          bridge_algorithm_enabled: true
+          bridge_radius: 500
+          bridge_erosion_size: 2
+          bridge_minimum_samples: 14
+          bridge_ramp_type: null
+          bridge_ramp_maximum_pixel: 1e6
+        qfsp_correction:
+          enabled: true
+          background_order: 2
+          template_smooth_win: 3
+          inner_shrink: 2
+          outer_feather: 10
+          background_crit_value: 5.0
+          background_max_iterations: 50
+          background_max_samples: 20000
+          background_minimum_quality: 0.05
+          debug_flag: false
+      troposphere_delay:
+        enabled: false
+        package: pyaps
+        weather_model_type: ERA5
+        delay_direction: line_of_sight_mapping
+        enable_wet_product: true
+        enable_hydrostatic_product: true
+        enable_comb_product: false
+      geo2rdr:
+        threshold: 1.0e-08
+        maxiter: 25
+        lines_per_block: 1000
+      rdr2geo:
+        threshold: 1.0e-07
+        numiter: 25
+        extraiter: 10
+        lines_per_block: 1000
+        write_x: true
+        write_y: true
+        write_z: true
+        write_incidence: false
+        write_heading: false
+        write_local_incidence: false
+        write_local_psi: false
+        write_simulated_amplitude: false
+        write_layover_shadow: false
+      coarse_resample:
+        offsets_dir: null
+        lines_per_tile: 1000
+        columns_per_tile: 1000
+      dense_offsets:
+        enabled: true
+        lines_per_block: 1000
+        coregistered_slc_path: null
+        window_range: 64
+        window_azimuth: 64
+        half_search_range: 20
+        half_search_azimuth: 20
+        skip_range: 32
+        skip_azimuth: 32
+        margin: 0
+        offset_width: null
+        offset_length: null
+        start_pixel_range: null
+        start_pixel_azimuth: null
+        cross_correlation_domain: frequency
+        slc_oversampling_factor: 2
+        deramping_method: complex
+        deramping_axis: azimuth
+        use_gross_offsets: true
+        gross_offset_range: 0
+        gross_offset_azimuth: 0
+        gross_offset_filepath: null
+        merge_gross_offset: null
+        correlation_statistics_zoom: 21
+        correlation_surface_zoom: 8
+        correlation_surface_oversampling_factor: 64
+        correlation_surface_oversampling_method: fft
+        cuda_streams: null
+        windows_batch_range: 10
+        windows_batch_azimuth: 1
+      offsets_product:
+        enabled: false
+        coregistered_slc_path: null
+        lines_per_block: 1000
+        margin: 0
+        offset_length: null
+        offset_width: null
+        skip_range: 15
+        skip_azimuth: 15
+        start_pixel_range: null
+        start_pixel_azimuth: null
+        cross_correlation_domain: frequency
+        deramping_method: complex
+        deramping_axis: azimuth
+        slc_oversampling_factor: 2
+        gross_offset_filepath: null
+        gross_offset_range: 0
+        gross_offset_azimuth: 0
+        merge_gross_offset: false
+        correlation_statistics_zoom: 21
+        correlation_surface_zoom: 8
+        correlation_surface_oversampling_factor: 64
+        correlation_surface_oversampling_method: sinc
+        cuda_streams: 2
+        windows_batch_range: 10
+        windows_batch_azimuth: 5
+        layer1:
+          window_range: 64
+          window_azimuth: 64
+          half_search_range: 16
+          half_search_azimuth: 16
+      rubbersheet:
+        dense_offsets_path: null
+        offsets_product_path: null
+        geo2rdr_offsets_path: null
+        enabled: true
+        culling_metric: median_filter
+        median_filter_size_range: 9
+        median_filter_size_azimuth: 9
+        threshold: 0.75
+        mask_refine_enabled: true
+        mask_refine_min_neighbors: 5
+        mask_refine_filter_size: 5
+        outlier_filling_method: fill_smoothed
+        fill_smoothed:
+          iterations: 1
+          kernel_size: 3
+        interpolation_method: linear
+        azimuth_offset_filter:
+          offsets_filter: none
+          kernel_size: 31
+        subswath_mask_apply_enabled: true
+        idw_interpolation:
+          power: 2
+          number: 100
+          radius: 200
+        offsets_filter: boxcar
+        boxcar:
+          filter_size_range: 5
+          filter_size_azimuth: 5
+        polyfitting:
+          enabled: false
+          degree: 2
+          critical_value: 0.1
+          samples_along_range: 200
+          samples_along_azimuth: 200
+      fine_resample:
+        enabled: true
+        offsets_dir: null
+        lines_per_tile: 100
+        columns_per_tile: 0
+      crossmul:
+        range_looks: 11
+        azimuth_looks: 11
+        flatten: true
+        oversample: 2
+        lines_per_block: 1024
+        common_band_range_filter: false
+        common_band_azimuth_filter: false
+      filter_interferogram:
+        interferogram_path: null
+        mask:
+          general: null
+        lines_per_block: 100
+        filter_type: no_filter
+        boxcar:
+          filter_size_range: 9
+          filter_size_azimuth: 9
+      baseline:
+        mode: top_bottom
+      phase_unwrap:
+        crossmul_path: null
+        range_looks: 1
+        azimuth_looks: 1
+        preprocess_wrapped_phase:
+          enabled: false
+          mask:
+            mask_path: null
+            mask_type:
+            - subswath_mask
+            ocean_water_buffer: 1
+            inland_water_buffer: 1
+            outlier_threshold: 0.5
+            median_filter_size: 25
+          filling_enabled: false
+          filling_method: distance_interpolator
+          distance_interpolator:
+            distance: 2
+        algorithm: snaphu
+        icu:
+          seed: 0
+          buffer_lines: 3700
+          overlap_lines: 200
+          use_phase_gradient_neutron: false
+          use_intensity_neutron: false
+          phase_gradient_window_size: 5
+          neutron_phase_gradient_threshold: 3.0
+          neutron_intensity_threshold: 8.0
+          max_intensity_correlation_threshold: 0.8
+          trees_number: 7
+          max_branch_length: 64
+          pixel_spacing_ratio: 1.0
+          initial_correlation_threshold: 0.1
+          max_correlation_threshold: 0.9
+          correlation_threshold_increments: 0.1
+          min_tile_area: 0.003125
+          bootstrap_lines: 16
+          min_overlap_area: 16
+          phase_variance_threshold: 8
+        phass:
+          correlation_threshold_increments: 0.2
+          good_correlation: 0.7
+          min_unwrap_area: 200
+          power: null
+        snaphu:
+          nlooks: 1
+          cost_mode: defo
+          mask: null
+          initialization_method: mcf
+          min_conncomp_frac: 0.01
+          phase_grad_window:
+          - 7
+          - 7
+          ntiles:
+          - 1
+          - 1
+          tile_overlap:
+          - 4
+          - 4
+          nproc: 1
+          tile_cost_thresh: 500
+          min_region_size: 300
+          single_tile_reoptimize: true
+          regrow_conncomps: true
+        whirlwind:
+          nlooks: null
+          mask: null
+          bridge: true
+          interpolate: false
+          interp_cutoff: 0.1
+          interp_num_neighbors: 30
+          interp_max_radius: 101
+          interp_min_radius: 0
+          interp_alpha: 0.75
+          conncomp_min_coherence: auto
+          conncomp_reliability: 0.5
+          min_size_px: 100
+          max_ncomps: 1024
+          connect_gaps: false
+          connect_gaps_max_px: 300
+          goldstein_alpha: 0.0
+          goldstein_psize: 64
+        bridge:
+          enabled: true
+          bridge_radius: 300
+          bridge_erosion_size: 2
+          bridge_minimum_samples: 14
+          bridge_ramp_type: null
+          bridge_ramp_maximum_pixel: 1e6
+      correction_luts:
+        solid_earth_tides_enabled: true
+      tec_correction:
+        apply_slant_range_correction: true
+        apply_azimuth_correction: true
+        use_total_tec_only: false
+        ignore_invalid_topside_tec: true
+        polyfit_tec_profile: false
+        num_sigma: 1.5
+    output:
+      page_enabled: true
+      compression_enabled: true
+      compression_level: 1
+      chunk_size:
+      - 512
+      - 512
+      shuffle: true
+    qa:
+      rifg:
+        workflows:
+          validate: true
+          qa_reports: true
+        software_config:
+          use_cache: true
+          delete_qa_scratch_files: true
+        validation:
+          metadata_luts_fail_if_all_nan: true
+        qa_reports:
+          browse:
+            longest_side_max: 2048
+            output_browse_latlon: false
+            resample: nearest
+          wrapped_igram:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          coh_mag:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: 95.0
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+          az_and_range_offsets:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          correlation_surface_peak:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: 95.0
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+      runw:
+        workflows:
+          validate: true
+          qa_reports: true
+        software_config:
+          use_cache: true
+          delete_qa_scratch_files: true
+        validation:
+          metadata_luts_fail_if_all_nan: true
+        qa_reports:
+          browse:
+            longest_side_max: 2048
+            rewrap: 7
+            output_browse_latlon: false
+            resample: bilinear
+          phase_img:
+            rewrap: 7
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: 95.0
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+          coh_mag:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: 95.0
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+          connected_components:
+            nan_threshold: 0
+            inf_threshold: 0
+            fill_threshold: 95.0
+            near_zero_threshold: 99.9
+            total_invalid_threshold: 99.9
+            epsilon: 1e-06
+            zero_is_invalid: true
+            max_num_cc: null
+          ionosphere_phase_screen:
+            nan_threshold: -1
+            inf_threshold: 95.0
+            fill_threshold: -1
+            near_zero_threshold: -1
+            total_invalid_threshold: -1
+            epsilon: 1e-06
+            zero_is_invalid: false
+          ionosphere_phase_screen_uncertainty:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          az_and_range_offsets:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          correlation_surface_peak:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: 95.0
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+      gunw:
+        workflows:
+          validate: true
+          qa_reports: true
+        software_config:
+          use_cache: true
+          delete_qa_scratch_files: true
+        validation:
+          metadata_luts_fail_if_all_nan: true
+        qa_reports:
+          browse:
+            longest_side_max: 2048
+            rewrap: 7
+            output_browse_latlon: false
+            resample: average
+          phase_img:
+            rewrap: 7
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: 99.0
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+          wrapped_igram:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          coh_mag:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: 99.0
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+          connected_components:
+            nan_threshold: 0
+            inf_threshold: 0
+            fill_threshold: 99.0
+            near_zero_threshold: 99.9
+            total_invalid_threshold: 99.9
+            epsilon: 1e-06
+            zero_is_invalid: true
+            max_num_cc: null
+          ionosphere_phase_screen:
+            nan_threshold: -1
+            inf_threshold: 99.0
+            fill_threshold: -1
+            near_zero_threshold: -1
+            total_invalid_threshold: -1
+            epsilon: 1e-06
+            zero_is_invalid: false
+          ionosphere_phase_screen_uncertainty:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          az_and_range_offsets:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          correlation_surface_peak:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: 99.0
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+      roff:
+        workflows:
+          validate: true
+          qa_reports: true
+        software_config:
+          use_cache: true
+          delete_qa_scratch_files: true
+        validation:
+          metadata_luts_fail_if_all_nan: true
+        qa_reports:
+          browse:
+            longest_side_max: 2048
+            browse_decimation_freqa: null
+            browse_decimation_freqb: null
+            output_browse_latlon: false
+            resample: bilinear
+          az_and_range_offsets:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          quiver_plots:
+            colorbar_min_max: null
+            arrow_density: 20
+            arrow_scaling: null
+          az_and_rg_variance:
+            colorbar_min_max: null
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          cross_offset_variance:
+            colorbar_min_max: null
+            percentile_for_clipping:
+            - 1.0
+            - 99.0
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          correlation_surface_peak:
+            nan_threshold: 95.0
+            inf_threshold: 95.0
+            fill_threshold: 95.0
+            near_zero_threshold: 95.0
+            total_invalid_threshold: 95.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+      goff:
+        workflows:
+          validate: true
+          qa_reports: true
+        software_config:
+          use_cache: true
+          delete_qa_scratch_files: true
+        validation:
+          metadata_luts_fail_if_all_nan: true
+        qa_reports:
+          browse:
+            longest_side_max: 2048
+            browse_decimation_freqa: null
+            browse_decimation_freqb: null
+            output_browse_latlon: false
+            resample: average
+          az_and_range_offsets:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          quiver_plots:
+            colorbar_min_max: null
+            arrow_density: 20
+            arrow_scaling: null
+          az_and_rg_variance:
+            colorbar_min_max: null
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          cross_offset_variance:
+            colorbar_min_max: null
+            percentile_for_clipping:
+            - 1.0
+            - 99.0
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: -1
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: false
+          correlation_surface_peak:
+            nan_threshold: 99.0
+            inf_threshold: 99.0
+            fill_threshold: 99.0
+            near_zero_threshold: 99.0
+            total_invalid_threshold: 99.0
+            epsilon: 1e-06
+            zero_is_invalid: true
+    logging:
+      path: /mnt/d/Tarun/NISAR_TUTORIAL_NEPAL/logs/nisar_insar.log
+      write_mode: w
